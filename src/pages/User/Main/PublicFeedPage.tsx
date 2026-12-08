@@ -22,7 +22,7 @@ function PublicFeedPage() {
     <main className="w-full min-h-screen flex flex-col items-center ">
       {/* --- Hero Section --- */}
       <HeroSection />
-      <div className="h-px w-3/4 bg-primary/60 my-6" />
+      <div className="my-2 h-px w-full max-w-5xl bg-gradient-to-r from-transparent via-border to-transparent" />
 
       {/* --- Feed Loading / Error --- */}
       <section className="w-full max-w-6xl px-4 sm:px-6 mb-8">
@@ -41,7 +41,7 @@ function PublicFeedPage() {
       {/* --- Featured Posts --- */}
       {featuredPost && featuredPost.length > 0 && (
         <section
-          className="w-full max-w-6xl px-4 sm:px-6 mb-10 grid gap-4
+          className="mb-12 grid w-full max-w-6xl gap-5 px-4 sm:px-6
                             grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
         >
           {featuredPost.map((post, i) => (
@@ -52,8 +52,8 @@ function PublicFeedPage() {
 
       {/* --- Popular Categories --- */}
       {popularCategories && popularCategories.length > 0 && (
-        <section className="w-full max-w-6xl px-4 sm:px-6 mb-10">
-          <h2 className="text-xl md:text-2xl font-semibold mb-4">
+        <section className="mb-12 w-full max-w-6xl px-4 sm:px-6">
+          <h2 className="mb-5 font-serif text-2xl font-semibold tracking-tight md:text-3xl">
             Popular Categories
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">

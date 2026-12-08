@@ -48,12 +48,12 @@ function FeedPostCard({ post }: FeedPostCardProps) {
   return (
     <div
       onClick={handleNavigation}
-      className="group w-full bg-card p-5 rounded-xl border shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col space-y-4"
+      className="group flex w-full cursor-pointer flex-col space-y-4 rounded-2xl border border-border/75 bg-card/90 p-5 shadow-sm shadow-foreground/[0.035] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/[0.07] sm:p-6"
     >
       {/* Top Header: Author Info & Source Tag */}
       <div className="flex justify-between items-center">
         <div className="flex items-center gap-2 stop-propagation">
-          <Avatar className="h-8 w-8">
+          <Avatar className="h-9 w-9 ring-2 ring-background">
             <AvatarImage src={post.author.profile?.avatarUrl ?? ""} />
             <AvatarFallback>
               {post.author.profile?.displayName?.charAt(0) ?? "U"}
@@ -65,7 +65,7 @@ function FeedPostCard({ post }: FeedPostCardProps) {
               whereToNavigate(post.author.username);
             }}
           >
-            <span className="text-sm font-medium hover:underline">
+            <span className="text-sm font-semibold tracking-tight hover:text-primary">
               {post.author.profile?.displayName || "Anonymous"}
             </span>
           </div>
@@ -73,7 +73,7 @@ function FeedPostCard({ post }: FeedPostCardProps) {
 
         {/* Source Badge (Subscribed, Featured, Popular) */}
         <span
-          className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded-full border ${
+          className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
             post.source === "featured"
               ? "border-yellow-500 text-yellow-600 bg-yellow-50"
               : post.source === "subscribed"
@@ -88,12 +88,12 @@ function FeedPostCard({ post }: FeedPostCardProps) {
       {/* Main Content Area */}
       <div className="flex flex-col-reverse md:flex-row gap-5">
         <div className="flex flex-col space-y-3 flex-1">
-          <h2 className="text-xl md:text-2xl font-bold leading-tight group-hover:text-primary transition-colors">
+          <h2 className="font-serif text-xl font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary md:text-2xl">
             {post.title}
           </h2>
 
           {post.summary && (
-            <p className="text-muted-foreground text-sm line-clamp-2 md:line-clamp-3 leading-relaxed">
+            <p className="line-clamp-2 text-sm leading-7 text-muted-foreground md:line-clamp-3">
               {post.summary}
             </p>
           )}
@@ -104,7 +104,7 @@ function FeedPostCard({ post }: FeedPostCardProps) {
               {post.tags.map((tag, i) => (
                 <span
                   key={i}
-                  className="bg-secondary text-secondary-foreground px-2 py-1 rounded-md hover:bg-secondary/80"
+                  className="rounded-full bg-secondary/80 px-2.5 py-1 text-secondary-foreground transition-colors hover:bg-secondary"
                 >
                   #{tag}
                 </span>
@@ -114,18 +114,18 @@ function FeedPostCard({ post }: FeedPostCardProps) {
         </div>
 
         {post.coverImageUrl && (
-          <div className="w-full md:w-48 shrink-0 overflow-hidden rounded-lg">
+          <div className="w-full shrink-0 overflow-hidden rounded-xl md:w-48">
             <img
               src={post.coverImageUrl}
               alt={post.title}
-              className="object-cover w-full h-40 md:h-32 aspect-video group-hover:scale-105 transition-transform duration-300"
+              className="aspect-video h-40 w-full object-cover transition-transform duration-500 group-hover:scale-105 md:h-32"
             />
           </div>
         )}
       </div>
 
       {/* Bottom Footer: Stats & Date */}
-      <div className="flex items-center justify-between pt-4 border-t">
+      <div className="flex items-center justify-between border-t border-border/70 pt-4">
         <div className="flex items-center gap-4 text-muted-foreground stop-propagation">
           <div className="flex items-center gap-1">
             <LikesCount count={post._count.likes} />

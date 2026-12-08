@@ -47,10 +47,10 @@ function PrivateFeedPage() {
 
   return (
     // Max-width container keeps the feed readable on ultra-wide screens
-    <section className="container mx-auto flex flex-col lg:flex-row min-h-screen gap-0 lg:gap-8">
+    <section className="container mx-auto flex min-h-screen flex-col gap-0 lg:flex-row lg:gap-8">
       {/* Main Feed Column */}
-      <section className="flex-1 p-4 md:p-6 lg:border-r-2">
-        <h1 className="text-2xl font-bold mb-6">Your Feed</h1>
+      <section className="flex-1 p-4 md:p-8 lg:border-r lg:border-border/70">
+        <h1 className="mb-7 font-serif text-3xl font-semibold tracking-tight md:text-4xl">Your Feed</h1>
 
         {isLoading ? (
           <div className="space-y-6">
@@ -74,8 +74,8 @@ function PrivateFeedPage() {
 
       {/* Sidebar - Popular Users */}
       {/* Hidden on mobile, visible from LG breakpoint up */}
-      <aside className="hidden lg:block w-full lg:max-w-55 xl:max-w-72 p-6 sticky top-0 h-fit">
-        <h2 className="text-xl font-bold mb-6">Suggested Authors</h2>
+      <aside className="sticky top-24 hidden h-fit w-full p-6 lg:block lg:max-w-55 xl:max-w-72">
+        <h2 className="mb-6 font-serif text-xl font-semibold tracking-tight">Suggested Authors</h2>
 
         {isLoading ? (
           <div className="space-y-4">
